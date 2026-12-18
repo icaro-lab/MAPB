@@ -1,0 +1,25 @@
+[build-system]
+requires = ["hatchling==1.32.4"]
+build-backend = "hatchling.build"
+
+[project]
+name = "mapb"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+version = "1.0"
+description = "Multi-Agent Preparedness Benchmark"
+requires-python = ">=3.13"
+dependencies = [
+    "mase==2.0",
+    "httpx>=0.28,<0.29",
+    "pydantic>=2.12,<3",
+]
+
+[project.scripts]
+mapb = "mapb.cli:main"
+
+[tool.uv.sources]
+mase = { path = "vendor/mase-2.0-py3-none-any.whl" }
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/mapb"]
